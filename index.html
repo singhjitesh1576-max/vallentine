@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color: #ff4d6d;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+    margin-top: 20px;
+}
+
+button {
+    position: absolute;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 40px;
+}
+
+#no {
+    background: #cccccc;
+    color: #333;
+    left: 180px;
+}
+
+#love {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ff4d6d;
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Will you be my Valentine, Kratika? 💖</h2>
+
+    <div class="buttons">
+        <button id="yes">YES 💘</button>
+        <button id="no">NO 🙈</button>
+    </div>
+
+    <div id="love">Love you ❤️</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const love = document.getElementById("love");
+
+let moved = false;
+
+noBtn.addEventListener("click", function () {
+    if (moved) {
+        noBtn.style.left = "180px";
+    } else {
+        noBtn.style.left = "40px";
+    }
+    moved = !moved;
+});
+
+yesBtn.addEventListener("click", function () {
+    love.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
